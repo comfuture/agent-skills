@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Develoop's public Marketplace submission payload."""
+"""Validate both plugins and their independent OpenAI submission ZIPs."""
 
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "develoop"
-MANIFEST = PLUGIN / ".codex-plugin" / "plugin.json"
-TEST_CASES = PLUGIN / "submission" / "test-cases.json"
-RELEASE_NOTES = PLUGIN / "submission" / "release-notes.md"
+PACKAGES = {
+    "develoop": ("0.1.5", "MIT", "Developer Tools"),
+    "writing": ("0.1.0", "MIT AND CC-BY-NC-SA-4.0", "Writing"),
+}
 OPENAI_INTERFACE_FIELDS = {
     "displayName",
     "shortDescription",
@@ -38,24 +38,29 @@ def require(condition: bool, message: str) -> None:
         raise SystemExit(message)
 
 
-def main() -> None:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    cases = json.loads(TEST_CASES.read_text(encoding="utf-8"))
+def validate(name: str) -> None:
+    version, license_id, category = PACKAGES[name]
+    plugin = ROOT / "plugins" / name
+    manifest_path = plugin / ".codex-plugin/plugin.json"
+    test_cases = plugin / "submission/test-cases.json"
+    release_notes = plugin / "submission/release-notes.md"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    cases = json.loads(test_cases.read_text(encoding="utf-8"))
     interface = manifest["interface"]
 
     require(isinstance(interface, dict), "plugin interface must be an object")
-    require(manifest["name"] == "develoop", "plugin name mismatch")
-    require(manifest["version"] == "0.1.4", "submission version mismatch")
+    require(manifest["name"] == name, "plugin name mismatch")
+    require(manifest["version"] == version, "submission version mismatch")
     require(
-        manifest["license"] == "MIT AND CC-BY-NC-SA-4.0",
-        "mixed-license declaration mismatch",
+        manifest["license"] == license_id,
+        "license declaration mismatch",
     )
     require(manifest["author"]["name"] == "Changkyun Kim", "publisher mismatch")
     require(
         manifest["author"]["email"] == "comfuture@gmail.com",
         "publisher email mismatch",
     )
-    require(interface["category"] == "Developer Tools", "category mismatch")
+    require(interface["category"] == category, "category mismatch")
     require(
         1 <= len(interface["shortDescription"]) <= 30,
         "short description must be 1-30 characters",
@@ -70,7 +75,7 @@ def main() -> None:
         "provide up to three starter prompts, each at most 128 characters",
     )
     for key in ("composerIcon", "logo"):
-        require((PLUGIN / interface[key]).is_file(), f"missing asset: {interface[key]}")
+        require((plugin / interface[key]).is_file(), f"missing asset: {interface[key]}")
 
     marketing = " ".join(
         [
@@ -81,10 +86,11 @@ def main() -> None:
             *interface["defaultPrompt"],
         ]
     ).lower()
-    require("writing" not in marketing, "writing-strategy is marketed in the manifest")
-    require("strategy" not in marketing, "writing-strategy is marketed in the manifest")
+    if name == "develoop":
+        require("writing" not in marketing and "strategy" not in marketing,
+                "writing-strategy is marketed in the Develoop manifest")
 
-    require(cases["plugin"] == "develoop", "test-case plugin mismatch")
+    require(cases["plugin"] == name, "test-case plugin mismatch")
     require(cases["submissionType"] == "skills_only", "submission type mismatch")
     require(len(cases["positive"]) == 5, "exactly five positive cases are required")
     require(len(cases["negative"]) == 3, "exactly three negative cases are required")
@@ -98,24 +104,24 @@ def main() -> None:
             f"missing validation evidence for {case['id']}",
         )
 
-    require(RELEASE_NOTES.is_file(), "release notes are required")
-    require(RELEASE_NOTES.stat().st_size > 0, "release notes cannot be empty")
+    require(release_notes.is_file(), "release notes are required")
+    require(release_notes.stat().st_size > 0, "release notes cannot be empty")
 
-    require(
-        (PLUGIN / "LICENSE").read_text(encoding="utf-8")
-        == (ROOT / "LICENSE").read_text(encoding="utf-8").replace(
-            "plugins/develoop/skills/", "skills/"
-        ),
-        "plugin license must match the repository license with plugin-relative paths",
-    )
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    if name == "develoop":
+        license_text = license_text[license_text.index("MIT License\n"):]
+    else:
+        license_text = license_text.replace("plugins/writing/skills/", "skills/")
+    require((plugin / "LICENSE").read_text(encoding="utf-8") == license_text,
+            f"incorrect license text for {name}")
 
     with tempfile.TemporaryDirectory() as temporary:
-        archive = Path(temporary) / "develoop-openai.zip"
-        builder = "scripts/build_develoop_openai_bundle.py"
+        archive = Path(temporary) / f"{name}-openai.zip"
+        builder = "scripts/build_openai_bundle.py"
         build = subprocess.run(
             [
                 sys.executable,
-                builder,
+                builder, "--plugin", name,
                 "--output",
                 str(archive),
             ],
@@ -162,7 +168,7 @@ def main() -> None:
             )
             require(
                 archived_manifest["extensions"]["com.openai"]["publication"]["release_notes"]
-                == RELEASE_NOTES.read_text(encoding="utf-8").strip(),
+                == release_notes.read_text(encoding="utf-8").strip(),
                 "OpenAI bundle must include the current release notes",
             )
             require(
@@ -173,19 +179,30 @@ def main() -> None:
                 bundle.getinfo("assets/logo.png").internal_attr & 1 == 0,
                 "OpenAI bundle logo must remain marked as binary",
             )
-            executable = bundle.getinfo(
-                "skills/gh-autoreview-resolve/scripts/inspect_review_state.py"
-            )
-            require(
-                (executable.external_attr >> 16) & 0o111 == 0o111,
-                "OpenAI bundle must preserve executable script permissions",
-            )
+            if name == "develoop":
+                executable = bundle.getinfo(
+                    "skills/gh-autoreview-resolve/scripts/inspect_review_state.py"
+                )
+                require(
+                    (executable.external_attr >> 16) & 0o111 == 0o111,
+                    "OpenAI bundle must preserve executable script permissions",
+                )
+            else:
+                require(
+                    "skills/writing-review/scripts/check_consistency.py" in names,
+                    "Writing must include the consistency checker",
+                )
+                for skill in ("writing-strategy", "writing-editor", "writing-review"):
+                    require(
+                        f"skills/{skill}/LICENSE.md" in names,
+                        f"Writing must include the {skill} content license",
+                    )
 
-        internal_output = PLUGIN / "assets" / "must-not-be-created.zip"
+        internal_output = plugin / "assets" / "must-not-be-created.zip"
         rejected = subprocess.run(
             [
                 sys.executable,
-                builder,
+                builder, "--plugin", name,
                 "--output",
                 str(internal_output),
             ],
@@ -203,8 +220,9 @@ def main() -> None:
             "rejected internal output path must not be created",
         )
 
-    print("Develoop public-submission payload is valid (5 positive, 3 negative).")
+    print(f"{name} public-submission payload is valid (5 positive, 3 negative).")
 
 
 if __name__ == "__main__":
-    main()
+    for plugin_name in PACKAGES:
+        validate(plugin_name)

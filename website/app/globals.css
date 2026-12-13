@@ -525,18 +525,6 @@ pre code {
   transform: translateY(-2px);
 }
 
-.bundle-note {
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.6;
-  margin: 28px 0 0 auto;
-  max-width: 620px;
-}
-
-.bundle-note code {
-  color: var(--ink);
-}
-
 .site-footer {
   align-items: end;
   border-top: 1px solid var(--line);

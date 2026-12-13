@@ -12,10 +12,10 @@ export default function TermsPage() {
     >
       <p>
         Develoop is open-source software, not a hosted development service.
-        Repository code, scripts, metadata, and the four development workflow skills
-        are provided under the MIT License. The bundled{" "}
-        <code>writing-strategy</code> content is separately provided under
-        CC-BY-NC-SA-4.0.
+        Develoop 0.1.5 includes five development skills. The plugin, its
+        supporting metadata, and these skills are available under the MIT License.
+        Earlier versions also included <code>writing-strategy</code>, whose
+        content remains under CC-BY-NC-SA-4.0.
       </p>
 
       <h2>Your authority and responsibility</h2>

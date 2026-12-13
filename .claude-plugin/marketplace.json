@@ -5,21 +5,21 @@
     "name": "Changkyun Kim",
     "email": "comfuture@gmail.com"
   },
-  "description": "Portable GitHub workflows for issues, implementation, refactoring, review, and workspace cleanup.",
-  "version": "0.1.4",
+  "description": "Independent plugins for GitHub development workflows and writing.",
+  "version": "0.1.5",
   "plugins": [
     {
       "name": "develoop",
       "source": "./plugins/develoop",
       "description": "Create GitHub issues, ship validated pull requests, simplify implicit state machines, resolve review feedback, and clean up task-owned workspaces.",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "author": {
         "name": "Changkyun Kim",
         "email": "comfuture@gmail.com"
       },
       "homepage": "https://develoop.comfuture.chatgpt.site",
       "repository": "https://github.com/comfuture/agent-skills",
-      "license": "MIT AND CC-BY-NC-SA-4.0",
+      "license": "MIT",
       "keywords": [
         "github",
         "issues",
@@ -31,6 +31,30 @@
         "agent-skills"
       ],
       "category": "development"
+    },
+    {
+      "name": "writing",
+      "version": "0.1.0",
+      "description": "Plan a structure, draft from notes, and review or revise prose for evidence, logic, consistency, and voice.",
+      "author": {
+        "name": "Changkyun Kim",
+        "email": "comfuture@gmail.com"
+      },
+      "homepage": "https://github.com/comfuture/agent-skills/tree/main/plugins/writing",
+      "repository": "https://github.com/comfuture/agent-skills",
+      "license": "MIT AND CC-BY-NC-SA-4.0",
+      "keywords": [
+        "writing",
+        "outlines",
+        "drafting",
+        "editing",
+        "proofreading",
+        "evidence",
+        "author voice",
+        "AI slop"
+      ],
+      "source": "./plugins/writing",
+      "category": "productivity"
     }
   ]
 }

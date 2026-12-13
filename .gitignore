@@ -26,4 +26,6 @@ plugins/
 !plugins/
 !plugins/develoop/
 !plugins/develoop/**
+!plugins/writing/
+!plugins/writing/**
 .tmp/

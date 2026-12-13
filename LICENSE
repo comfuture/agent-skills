@@ -1,10 +1,12 @@
 Repository License Notice
 
 Unless otherwise stated, repository code, scripts, and supporting metadata are
-licensed under the MIT License below. The writing strategy content under
-plugins/develoop/skills/writing-strategy is licensed separately under Creative Commons
-Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0). See
-plugins/develoop/skills/writing-strategy/LICENSE.md for that skill's content license.
+licensed under the MIT License below. The Writing plugin's skill content is
+licensed separately under Creative Commons Attribution-NonCommercial-ShareAlike
+4.0 International (CC BY-NC-SA 4.0). See
+plugins/writing/skills/writing-strategy/LICENSE.md,
+plugins/writing/skills/writing-editor/LICENSE.md and
+plugins/writing/skills/writing-review/LICENSE.md.
 
 MIT License
 

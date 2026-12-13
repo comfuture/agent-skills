@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "writing",
+  "version": "0.1.0",
+  "description": "Plan a structure, draft from notes, and review or revise prose for evidence, logic, consistency, and voice.",
+  "logo": "assets/logo.png"
+}

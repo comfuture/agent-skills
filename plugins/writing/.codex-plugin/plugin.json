@@ -1,0 +1,45 @@
+{
+  "name": "writing",
+  "version": "0.1.0",
+  "description": "Plan a structure, draft from notes, and review or revise prose for evidence, logic, consistency, and voice.",
+  "author": {
+    "name": "Changkyun Kim",
+    "email": "comfuture@gmail.com"
+  },
+  "homepage": "https://github.com/comfuture/agent-skills/tree/main/plugins/writing",
+  "repository": "https://github.com/comfuture/agent-skills",
+  "license": "MIT AND CC-BY-NC-SA-4.0",
+  "keywords": [
+    "writing",
+    "outlines",
+    "drafting",
+    "editing",
+    "proofreading",
+    "evidence",
+    "author voice",
+    "AI slop"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Writing",
+    "shortDescription": "Plan, draft, and review prose",
+    "longDescription": "Choose a structure for your readers and draft in your own voice. Review a piece for missing evidence, contradictions, repetition, and shifts in tone. Request a revision to fix the issues and remove formulaic phrasing or translationese.",
+    "developerName": "Changkyun Kim",
+    "category": "Writing",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/comfuture/agent-skills/tree/main/plugins/writing",
+    "supportURL": "https://github.com/comfuture/agent-skills/issues",
+    "privacyPolicyURL": "https://github.com/comfuture/agent-skills/tree/main/plugins/writing#privacy",
+    "termsOfServiceURL": "https://github.com/comfuture/agent-skills/tree/main/plugins/writing#terms-and-licenses",
+    "defaultPrompt": [
+      "Help me turn my field notes into an outline for a magazine feature.",
+      "이 보고서에서 독자가 근거를 찾기 어려운 주장과 앞뒤가 맞지 않는 대목을 짚어 줘. 원문은 그대로 둬.",
+      "Draft a short email from these notes. Keep the deadline, the exception, and my tone."
+    ],
+    "brandColor": "#264839",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

@@ -1,18 +1,27 @@
-# Develoop
+# Agent Skills
+
+Choose a plugin for the work you want to do.
+
+| Plugin | Skills | Install |
+| --- | --- | --- |
+| [Develoop](plugins/develoop/) | Five GitHub development workflows | [Setup](#install-develoop) |
+| [Writing](plugins/writing/) | `writing-strategy` for outlines, `writing-editor` for drafts, and `writing-review` for feedback and revision | [Setup](#install-writing) |
+
+Both plugins support Codex, Claude Code, Antigravity, and standalone Agent
+Skills installers. The repository marketplace keeps its original ID,
+`develoop`, so existing registrations continue to work. Installing one plugin
+does not require the other.
+
+## Develoop
 
 Develoop closes the loop on GitHub work with portable Agent Skills for
 evidence-backed issue creation, issue-to-PR implementation, behavior-preserving
 state cleanup, bounded automated-review resolution, and task-owned workspace cleanup.
 
-The same workflows are packaged for Codex, Claude Code, Antigravity, and the
-open Agent Skills layout. Each host uses its own GitHub integration, shell,
-browser, delegation, and approval capabilities without changing the workflow
-contract.
-
 Public information, support, and policies are available at
 [develoop.comfuture.chatgpt.site](https://develoop.comfuture.chatgpt.site).
 
-## Core Skills
+### Development skills
 
 - `gh-create-issue`: Research context and create an implementation-ready
   GitHub issue or reviewed issue draft.
@@ -25,15 +34,56 @@ Public information, support, and policies are available at
 - `workspace-cleanup`: Inspect temporary worktrees, build output and task-owned
   processes, preserve recoverable work, and carry out authorized cleanup.
 
-The repository also includes `writing-strategy`, a separately licensed writing
-structure skill. It remains installable and bundled, but is intentionally not
-part of Develoop's product description, search keywords, or starter prompts.
+## Install Writing
+
+Writing Strategy helps you choose a structure and plan an outline. Writing
+Editor turns notes into a new draft. Writing Review checks an existing piece
+for missing evidence, contradictions, repetition, and shifts in voice.
+It revises the text when requested. Both drafting and revision use the same
+guidance on AI filler and translationese.
+
+Try `Use $writing-review to flag gaps in the evidence without changing my report.`
+
+Register the marketplace once per host. From a checkout, choose the commands
+for your host.
+
+```bash
+# Codex
+codex plugin marketplace add "$PWD"
+codex plugin add writing@develoop
+
+# Claude Code
+claude plugin marketplace add "$PWD"
+claude plugin install writing@develoop --scope user
+
+# Antigravity
+agy plugin install ./plugins/writing
+```
+
+| Task | Codex | Claude Code | Antigravity |
+| --- | --- | --- | --- |
+| Plan a structure | `$writing-strategy` | `/writing:writing-strategy` | `/writing-strategy` |
+| Draft from notes | `$writing-editor` | `/writing:writing-editor` | `/writing-editor` |
+| Review or revise | `$writing-review` | `/writing:writing-review` | `/writing-review` |
+
+See the [Writing guide](plugins/writing/README.md)
+for remote installation, examples, and license details.
+
+**Upgrading from Develoop 0.1.4 or earlier.** Starting with Develoop 0.1.5,
+install Writing separately to keep using `writing-strategy`. If your current
+Develoop package still bundles it, update Develoop first to avoid duplicate
+skills. Refresh an existing Claude catalog with
+`claude plugin marketplace update develoop`.
 
 ## Install Develoop
 
 ### OpenAI / Codex
 
-Sign in to Codex with ChatGPT, then install Develoop from the command line.
+For the code in this checkout, run `codex plugin marketplace add "$PWD"`
+once, then `codex plugin add develoop@develoop`.
+
+For the published version, sign in to Codex with ChatGPT. The directory
+version may lag behind this checkout.
 
 ```bash
 codex plugin add develoop@openai-curated-remote
@@ -79,7 +129,7 @@ claude --plugin-dir plugins/develoop
 ### Antigravity
 
 ```bash
-agy plugins install https://github.com/comfuture/agent-skills
+agy plugins install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop
 agy plugin list
 ```
 
@@ -88,9 +138,13 @@ Antigravity invokes installed skills by their frontmatter names, such as
 
 ## Install Standalone Skills
 
-Standalone installers discover the six skills in `plugins/develoop/skills/`.
+Standalone installers discover all eight skills across both plugins.
+Installing the repository root with Antigravity also installs both plugins.
+Use `agy plugin install ./plugins/develoop` or `agy plugin install ./plugins/writing`
+to select one locally.
 If you pinned a repository path such as `skills/gh-create-issue`, change it
-to `plugins/develoop/skills/gh-create-issue`. Skill names are unchanged.
+to `plugins/develoop/skills/gh-create-issue`. For writing, the new path is
+`plugins/writing/skills/writing-strategy`. Skill names are unchanged.
 
 List the available skills:
 
@@ -98,7 +152,7 @@ List the available skills:
 npx skills add comfuture/agent-skills --list
 ```
 
-Install every skill for every detected agent:
+The wildcard installs both sets of skills for every detected agent.
 
 ```bash
 npx skills add comfuture/agent-skills --skill '*' --agent '*' -y
@@ -108,6 +162,9 @@ Install one skill for a specific host:
 
 ```bash
 npx skills add comfuture/agent-skills --skill gh-create-issue -g -a claude-code -y
+npx skills add comfuture/agent-skills --skill writing-strategy -g -a codex -y
+npx skills add comfuture/agent-skills --skill writing-editor -g -a codex -y
+npx skills add comfuture/agent-skills --skill writing-review -g -a codex -y
 ```
 
 Use GitHub CLI v2.92.0 or later to install each skill directly under the
@@ -121,7 +178,7 @@ gh skill install comfuture/agent-skills gh-autoreview-resolve --agent universal 
 
 If GitHub CLI prints `(could not read directory)` in the installation
 summary, check the installed names with `gh skill list --scope user`.
-The CLI may print a `develoop/` prefix in the summary even though it
+The CLI may print a plugin prefix in the summary even though it
 installed each skill directly under the host's skills directory.
 
 For a user-level Codex mirror, the helper installs the skills listed in
@@ -152,19 +209,17 @@ guarantees or warranty. Pin a tag or commit when repeatability matters.
 
 ## Package Layout
 
-- `plugins/develoop/skills/` contains the single source for standalone
-  installs and all three plugin hosts.
-- `plugins/develoop/` packages the skills with the Codex, Claude Code, and
-  Antigravity manifests, assets, and licenses.
-- `.agents/plugins/marketplace.json` registers the plugin with Codex.
-- `.claude-plugin/marketplace.json` registers it with Claude Code.
-- `scripts/validate_plugin_submission.py` checks the submission metadata,
-  licensing, and generated ZIP.
-- `scripts/build_develoop_openai_bundle.py` builds a deterministic OpenAI
-  submission ZIP that excludes the Claude Code and Antigravity manifests.
+- `plugins/<plugin>/skills/` is the single source for each skill. Each
+  plugin ships its own manifests, logo, README, licenses, and submission files.
+- `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`
+  register both plugins under separate names.
+- `scripts/validate_plugin_submission.py` validates both submission packages.
+- `scripts/build_openai_bundle.py` builds a separate deterministic ZIP for
+  each plugin. The original `build_develoop_openai_bundle.py` command still
+  builds Develoop.
 - `website/` contains the product, support, privacy, terms, and release pages.
 
-Edit skills directly in `plugins/develoop/skills/`. If you edited a local
+Edit skills in the owning plugin’s `skills/` directory. If you edited a local
 mirror under `~/.codex/skills`, check the export target first. Exporting
 replaces the selected skill directory, including removal of files absent
 from the local mirror.
@@ -174,23 +229,34 @@ scripts/export-from-codex.sh --no-agents --dry-run gh-create-issue
 scripts/export-from-codex.sh --no-agents gh-create-issue
 ```
 
+Standalone installs include just one skill directory. Edit the shared
+[prose guidelines](plugins/writing/skills/writing-editor/references/prose-guidelines.md)
+in Writing Editor and copy them to Writing Review. The bundle build checks
+that the two files match.
+
+```bash
+cp plugins/writing/skills/writing-editor/references/prose-guidelines.md plugins/writing/skills/writing-review/references/
+```
+
 ## Validation
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
 PYTHONDONTWRITEBYTECODE=1 python3 plugins/develoop/skills/gh-autoreview-resolve/scripts/inspect_review_state.py --self-test
 python3 scripts/validate_plugin_submission.py
-python3 scripts/build_develoop_openai_bundle.py \
-  --output /tmp/develoop-openai.zip
+python3 scripts/build_openai_bundle.py --plugin develoop --output /tmp/develoop-openai.zip
+python3 scripts/build_openai_bundle.py --plugin writing --output /tmp/writing-openai.zip
 npx skills add . --list
 gh skill publish --dry-run
 claude plugin validate plugins/develoop --strict
+claude plugin validate plugins/writing --strict
 claude plugin validate . --strict
 agy plugin validate plugins/develoop --strict
+agy plugin validate plugins/writing --strict
 ```
 
 To test the checkout in Codex, run these commands from the repository root
-with a temporary Codex home. Check that Develoop is installed and enabled.
+with a temporary Codex home. Check that both plugins are enabled.
 
 ```bash
 (
@@ -200,6 +266,7 @@ with a temporary Codex home. Check that Develoop is installed and enabled.
   trap 'rm -rf "$CODEX_HOME"' EXIT
   codex plugin marketplace add "$PWD"
   codex plugin add develoop@develoop
+  codex plugin add writing@develoop
   codex plugin list --marketplace develoop --json
 )
 ```
@@ -209,5 +276,7 @@ with a temporary Codex home. Check that Develoop is installed and enabled.
 Repository code, scripts, supporting metadata, and the development workflow
 skills are licensed under MIT unless otherwise stated. See `LICENSE`.
 
-The `writing-strategy` skill content is licensed separately under
-CC-BY-NC-SA-4.0. See [its license](plugins/develoop/skills/writing-strategy/LICENSE.md).
+[Writing Strategy](plugins/writing/skills/writing-strategy/LICENSE.md),
+[Writing Editor](plugins/writing/skills/writing-editor/LICENSE.md), and
+[Writing Review](plugins/writing/skills/writing-review/LICENSE.md) skill content
+is licensed separately under CC-BY-NC-SA-4.0.

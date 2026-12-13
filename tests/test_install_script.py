@@ -12,6 +12,101 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTALL = ROOT / "scripts" / "install.sh"
 
 
+class PluginMirrorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.repo = Path(temporary.name) / "repo"
+        self.home = Path(temporary.name) / "codex"
+        scripts = self.repo / "scripts"
+        scripts.mkdir(parents=True)
+        for name in ("install.sh", "export-from-codex.sh", "plugin-skills.sh"):
+            shutil.copy2(ROOT / "scripts" / name, scripts)
+        self.develoop = self.repo / "plugins/develoop/skills"
+        self.writing = self.repo / "plugins/writing/skills"
+        self.sources = {
+            "example": self.develoop / "example/SKILL.md",
+            "writing-strategy": self.writing / "writing-strategy/SKILL.md",
+        }
+        for name, source in self.sources.items():
+            source.parent.mkdir(parents=True)
+            source.write_text(name, encoding="utf-8")
+
+    def run_script(
+        self, script: str, *args: str, check: bool = True
+    ) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [str(self.repo / "scripts" / script), "--no-agents", *args],
+            cwd=self.repo,
+            env={**os.environ, "CODEX_HOME": str(self.home), "HOME": str(self.home.parent)},
+            capture_output=True,
+            text=True,
+            check=check,
+        )
+
+    def test_fallback_discovery_round_trips_both_plugins(self) -> None:
+        self.run_script("install.sh")
+        for name in self.sources:
+            installed = self.home / "skills" / name / "SKILL.md"
+            self.assertEqual(installed.read_text(encoding="utf-8"), name)
+            installed.write_text(f"updated {name}", encoding="utf-8")
+        self.run_script("export-from-codex.sh")
+        for name, source in self.sources.items():
+            self.assertEqual(source.read_text(encoding="utf-8"), f"updated {name}")
+        self.assertFalse((self.repo / "skills").exists())
+        self.assertFalse((self.develoop / "writing-strategy").exists())
+
+    def test_managed_and_explicit_names_resolve_the_owning_plugin(self) -> None:
+        (self.repo / "managed-skills.txt").write_text("writing-strategy\n", encoding="utf-8")
+        self.run_script("install.sh")
+        self.assertFalse((self.home / "skills/example").exists())
+        self.run_script("install.sh", "example")
+        for name in self.sources:
+            installed = self.home / "skills" / name / "SKILL.md"
+            installed.write_text("updated", encoding="utf-8")
+            # The edit to "example" preserves both file size and modification time.
+            shutil.copystat(self.sources[name], installed)
+        self.run_script("export-from-codex.sh")
+        self.assertEqual(self.sources["writing-strategy"].read_text(encoding="utf-8"), "updated")
+        self.assertEqual(self.sources["example"].read_text(encoding="utf-8"), "example")
+        self.run_script("export-from-codex.sh", "example")
+        self.assertEqual(self.sources["example"].read_text(encoding="utf-8"), "updated")
+
+    def test_unresolved_names_fail_before_sync(self) -> None:
+        self.run_script("install.sh")
+        local = self.home / "skills/example/SKILL.md"
+        local.write_text("pending", encoding="utf-8")
+        duplicate = self.develoop / "writing-strategy"
+        duplicate.mkdir()
+        (duplicate / "SKILL.md").write_text("duplicate", encoding="utf-8")
+        (self.writing / "link").symlink_to(self.develoop / "example")
+        for name, error in (
+            ("writing-strategy", "Ambiguous"), ("unknown", "Unknown"),
+            ("../example", "suspicious"), ("", "suspicious"), ("link", "symlink"),
+        ):
+            for script in ("install.sh", "export-from-codex.sh"):
+                with self.subTest(name=name, script=script):
+                    result = self.run_script(script, "example", name, check=False)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(error, result.stderr)
+                    self.assertEqual(local.read_text(encoding="utf-8"), "pending")
+                    self.assertEqual(self.sources["example"].read_text(encoding="utf-8"), "example")
+
+    def test_unsafe_mirrors_cannot_replace_an_existing_skill(self) -> None:
+        local = self.home / "skills/example"
+        local.parent.mkdir(parents=True)
+        local.symlink_to(self.writing / "writing-strategy")
+        result = self.run_script("install.sh", "example", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("symlink", result.stderr)
+        local.unlink()
+        local.mkdir()
+        result = self.run_script("export-from-codex.sh", "example", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("manifest", result.stderr)
+        self.assertEqual(self.sources["example"].read_text(encoding="utf-8"), "example")
+
+
 class InstallScriptTests(unittest.TestCase):
     def run_install(self, codex_home: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
         environment = os.environ.copy()
@@ -43,34 +138,6 @@ description: Create high-quality GitHub issues or issue drafts from repository e
             (references / name).write_text(f"# {name}\n", encoding="utf-8")
         return retired
 
-    def test_install_and_export_round_trip_uses_plugin_skills(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            repo = Path(temporary) / "repo"
-            codex_home = Path(temporary) / "codex"
-            scripts = repo / "scripts"
-            scripts.mkdir(parents=True)
-            for name in ("install.sh", "export-from-codex.sh"):
-                shutil.copy2(ROOT / "scripts" / name, scripts)
-            source = repo / "plugins/develoop/skills/example/SKILL.md"
-            source.parent.mkdir(parents=True)
-            source.write_text("original\n", encoding="utf-8")
-
-            def run_script(name: str) -> None:
-                subprocess.run(
-                    [str(scripts / name), "--no-agents"],
-                    cwd=repo,
-                    env={**os.environ, "CODEX_HOME": str(codex_home), "HOME": temporary},
-                    check=True,
-                )
-
-            run_script("install.sh")
-            installed = codex_home / "skills/example/SKILL.md"
-            self.assertEqual(installed.read_text(encoding="utf-8"), "original\n")
-            installed.write_text("edited locally\n", encoding="utf-8")
-            run_script("export-from-codex.sh")
-            self.assertEqual(source.read_text(encoding="utf-8"), "edited locally\n")
-            self.assertFalse((repo / "skills").exists())
-
     def test_managed_install_archives_recognizable_issue_creator(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             codex_home = Path(temporary)
@@ -88,6 +155,9 @@ description: Create high-quality GitHub issues or issue drafts from repository e
             )
             self.assertTrue((codex_home / "skills" / "gh-create-issue" / "SKILL.md").is_file())
             self.assertTrue((codex_home / "skills" / "workspace-cleanup" / "SKILL.md").is_file())
+            self.assertTrue((codex_home / "skills" / "writing-strategy" / "SKILL.md").is_file())
+            self.assertTrue((codex_home / "skills/writing-editor/SKILL.md").is_file())
+            self.assertTrue((codex_home / "skills/writing-review/SKILL.md").is_file())
             self.assertTrue((unrelated / "SKILL.md").is_file())
 
     def test_dry_run_reports_archive_without_moving_it(self) -> None:
