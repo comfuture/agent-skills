@@ -155,7 +155,7 @@ class CargoCleanupTests(unittest.TestCase):
         self.assertEqual(second["target_directory"], str(shared_target))
         (other / "build.rs").write_text("""
 fn main() {
-    std::fs::write("ready", []).unwrap();
+    std::fs::write("ready", std::env::var("OUT_DIR").unwrap()).unwrap();
     let start = std::time::Instant::now();
     while !std::path::Path::new("release").exists() {
         assert!(start.elapsed().as_secs() < 40);
@@ -189,4 +189,7 @@ fn main() {
                 output = proc.communicate(timeout=45)[0]
         self.assertEqual(proc.returncode, 0, output)
         self.assertTrue((shared_target / "debug/libconsumer.rlib").is_file())
-        self.assertTrue((build / "debug/deps").is_dir())
+        # Cargo can change the internal layout of intermediate artifacts.
+        output_dir = Path((other / "ready").read_text()).resolve()
+        self.assertIn(build, output_dir.parents)
+        self.assertTrue(output_dir.is_dir())
