@@ -72,6 +72,27 @@ class WritingConsistencyTests(unittest.TestCase):
         text += "\n[^source]: 조합 회의록\n[guide]: https://example.org/guide\n"
         self.assertEqual(self.invoke("-", text=text)["candidates"], [])
 
+    def test_footnote_prose_keeps_original_columns_and_excludes_link_definitions(self):
+        note = "  [^a]:  See [support][missing]. OpenAI 정원은 30명입니다."
+        text = (
+            "openai 정원은 20명입니다.[^a]\n"
+            f"{note}\n"
+            '[guide]: https://example.org "OPENAI 정원은 40명 [other][ignored]"'
+        )
+        report = self.invoke("-", text=text)
+        for kind, value, marker in (
+            ("reference", "missing", "[support]"),
+            ("terminology", "OpenAI", "OpenAI"),
+            ("quantity", "30명", "30명"),
+        ):
+            with self.subTest(kind=kind):
+                hits = [p for p in self.locations(report, kind) if p["line"] != 1]
+                self.assertEqual(hits, [
+                    {"file": "-", "line": 2, "column": note.index(marker) + 1, "value": value}
+                ])
+        resolved = text + "\n[missing]: https://example.org/source"
+        self.assertNotIn("reference", {c["kind"] for c in self.invoke("-", text=resolved)["candidates"]})
+
     def test_clean_prose_ignores_fenced_examples(self):
         text = (
             "서부지점에서 신청서를 받습니다.\n\n"

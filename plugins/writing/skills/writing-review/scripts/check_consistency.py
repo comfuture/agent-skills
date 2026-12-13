@@ -175,8 +175,13 @@ class Review:
                     number < len(lines) and re.match(r"(?: {4}|\t)\S", lines[number])
                 ):
                     self.definitions.add(definition[1].strip().casefold())
-                line = ""
-            if not line.strip() or re.match(r"^ {0,3}#{1,6}\s", line):
+                # Footnotes contain reader-visible prose. Mask only the marker
+                # so every check still reports the original character column.
+                if definition[1].startswith("^"):
+                    line = " " * definition.start(2) + definition[2]
+                else:
+                    line = ""
+            if definition or not line.strip() or re.match(r"^ {0,3}#{1,6}\s", line):
                 self.paragraph(paragraph)
                 paragraph = []
                 if not line.strip():
