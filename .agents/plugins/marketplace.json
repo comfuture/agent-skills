@@ -1,7 +1,7 @@
 {
-  "name": "develoop",
+  "name": "comfuture",
   "interface": {
-    "displayName": "Develoop & Writing"
+    "displayName": "comfuture’s Agent Skills"
   },
   "plugins": [
     {

@@ -7,7 +7,8 @@ Run these commands from the repository root.
 - `plugins/<plugin>/skills/` is the single source for each skill. Each
   plugin ships its own manifests, logo, README, licenses, and submission files.
 - `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`
-  register both plugins under separate names.
+  register both plugins under the `comfuture` marketplace ID. The OpenAI
+  directory uses its own marketplace and plugin IDs.
 - `scripts/validate_plugin_submission.py` validates both submission packages.
 - `scripts/build_openai_bundle.py` builds a separate deterministic ZIP for
   each plugin. The original `build_develoop_openai_bundle.py` command still
@@ -50,8 +51,10 @@ agy plugin validate plugins/develoop --strict
 agy plugin validate plugins/writing --strict
 ```
 
-To test the checkout in Codex, run these commands from the repository root
-with a temporary Codex home. Check that both plugins are enabled.
+To test the GitHub installation in a temporary Codex home, use the following
+commands after the catalog changes reach the default branch. To check an
+unpublished change locally, substitute `.` for `comfuture/agent-skills`
+in the registration command while in the repository root.
 
 ```bash
 (
@@ -59,9 +62,9 @@ with a temporary Codex home. Check that both plugins are enabled.
   CODEX_HOME="$(mktemp -d)"
   export CODEX_HOME
   trap 'rm -rf "$CODEX_HOME"' EXIT
-  codex plugin marketplace add "$PWD"
-  codex plugin add develoop@develoop
-  codex plugin add writing@develoop
-  codex plugin list --marketplace develoop --json
+  codex plugin marketplace add comfuture/agent-skills
+  codex plugin add develoop@comfuture
+  codex plugin add writing@comfuture
+  codex plugin list --marketplace comfuture --json
 )
 ```

@@ -34,7 +34,7 @@ test("renders Develoop and the four installation paths", async () => {
   assert.match(html, /OpenAI Curated Directory/);
   assert.match(html, /codex plugin add develoop@openai-curated-remote/);
   assert.doesNotMatch(html, /codex plugin marketplace add/);
-  assert.match(html, /claude plugin install develoop@develoop/);
+  assert.match(html, /claude plugin install develoop@comfuture/);
   const source = "https://github.com/comfuture/agent-skills/tree/main/plugins/develoop";
   assert.ok(html.includes(`agy plugins install ${source}`));
   assert.ok(html.includes(`npx skills add ${source}/skills`));
@@ -56,6 +56,17 @@ for (const [pathname, heading] of [
     assert.match(html, /comfuture@gmail\.com/);
   });
 }
+
+test("support installs Develoop from the GitHub marketplace", async () => {
+  const response = await render("/support");
+  const html = await response.text();
+  for (const host of ["codex", "claude"]) {
+    assert.ok(html.includes(`${host} plugin marketplace add comfuture/agent-skills`));
+  }
+  assert.match(html, /codex plugin add develoop@comfuture/);
+  assert.match(html, /claude plugin install develoop@comfuture --scope user/);
+  assert.match(html, /MIGRATION\.md/);
+});
 
 test("privacy policy explains GitHub processing and no developer backend", async () => {
   const response = await render("/privacy");

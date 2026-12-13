@@ -10,21 +10,22 @@ agent skills. Each plugin installs independently.
 
 ## Install
 
-From the repository root, register the marketplace once for your host.
-Both plugins use the marketplace ID `develoop`.
+Register the `comfuture` marketplace from GitHub once per host.
+If you registered the old `develoop` marketplace, follow the
+[migration guide](MIGRATION.md) first.
 
 | Host | Register the marketplace |
 | --- | --- |
-| Codex | `codex plugin marketplace add "$PWD"` |
-| Claude Code | `claude plugin marketplace add "$PWD"` |
+| Codex | `codex plugin marketplace add comfuture/agent-skills` |
+| Claude Code | `claude plugin marketplace add comfuture/agent-skills` |
 
 Run the command for the plugin you want. Antigravity installs directly.
 
 | Host | Develoop | Writing |
 | --- | --- | --- |
-| Codex | `codex plugin add develoop@develoop` | `codex plugin add writing@develoop` |
-| Claude Code | `claude plugin install develoop@develoop --scope user` | `claude plugin install writing@develoop --scope user` |
-| Antigravity | `agy plugin install ./plugins/develoop` | `agy plugin install ./plugins/writing` |
+| Codex | `codex plugin add develoop@comfuture` | `codex plugin add writing@comfuture` |
+| Claude Code | `claude plugin install develoop@comfuture --scope user` | `claude plugin install writing@comfuture --scope user` |
+| Antigravity | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop` | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/writing` |
 
 For individual skills, run `npx skills add comfuture/agent-skills` and
 select the skills and hosts you want.
