@@ -29,6 +29,10 @@ Develoop 0.1.5 includes five development skills. If you used the writing
 tools in an earlier version, see the
 [Writing upgrade guide](https://github.com/comfuture/agent-skills/tree/main/plugins/writing#upgrading-from-develoop).
 
+If you registered the old `develoop` marketplace, follow the
+[migration guide](https://github.com/comfuture/agent-skills/blob/main/MIGRATION.md)
+before installing from GitHub.
+
 ### Codex
 
 Sign in to Codex with ChatGPT and select **Add** in the
@@ -39,12 +43,13 @@ or install the published version from the command line.
 codex plugin add develoop@openai-curated-remote
 ```
 
-The directory version may lag behind this repository. To install from
-a checkout, run these commands from the repository root.
+To use the GitHub version instead, register the `comfuture` marketplace
+once and install Develoop. The two channels can have different versions.
+Choose one to avoid duplicate skills.
 
 ```bash
-codex plugin marketplace add "$PWD"
-codex plugin add develoop@develoop
+codex plugin marketplace add comfuture/agent-skills
+codex plugin add develoop@comfuture
 ```
 
 Start a new task after installation. Invoke skills as `$gh-create-issue`,
@@ -59,7 +64,7 @@ relevant dependencies.
 
 ```bash
 claude plugin marketplace add comfuture/agent-skills
-claude plugin install develoop@develoop --scope user
+claude plugin install develoop@comfuture --scope user
 ```
 
 Reload plugins or start a new session. Invoke namespaced skills such as

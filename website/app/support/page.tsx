@@ -33,14 +33,21 @@ export default function SupportPage() {
       </p>
 
       <h2>Installation quick reference</h2>
+      <p>
+        If you used the previous GitHub marketplace, follow the{" "}
+        <a href="https://github.com/comfuture/agent-skills/blob/main/MIGRATION.md">
+          migration guide
+        </a>{" "}
+        first. OpenAI directory installations need no changes.
+      </p>
       <pre>
-        <code>{`# Codex, from a repository checkout
-codex plugin marketplace add /absolute/path/to/agent-skills
-codex plugin add develoop@develoop
+        <code>{`# Codex, from GitHub
+codex plugin marketplace add comfuture/agent-skills
+codex plugin add develoop@comfuture
 
 # Claude Code
 claude plugin marketplace add comfuture/agent-skills
-claude plugin install develoop@develoop --scope user
+claude plugin install develoop@comfuture --scope user
 
 # Antigravity
 agy plugins install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop

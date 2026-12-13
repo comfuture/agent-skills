@@ -112,7 +112,7 @@ class DeveloopPluginPackageTests(unittest.TestCase):
         claude = load(ROOT / ".claude-plugin/marketplace.json")
         codex = load(ROOT / ".agents/plugins/marketplace.json")
         for catalog in (claude, codex):
-            self.assertEqual(catalog["name"], "develoop")
+            self.assertEqual(catalog["name"], "comfuture")
             self.assertCountEqual([entry["name"] for entry in catalog["plugins"]], SKILLS)
         for name in SKILLS:
             with self.subTest(plugin=name):
@@ -135,6 +135,18 @@ class DeveloopPluginPackageTests(unittest.TestCase):
                 self.assertEqual(Path(agy["logo"]), Path(openai["interface"]["logo"]))
                 self.assertTrue((plugin / agy["logo"]).is_file())
         self.assertEqual(claude["version"], load(PLUGIN / "plugin.json")["version"])
+
+    def test_github_installation_guides_match_the_marketplace(self) -> None:
+        for name in SKILLS:
+            for guide in (ROOT / "README.md", PLUGINS / name / "README.md"):
+                with self.subTest(plugin=name, guide=guide):
+                    text = guide.read_text(encoding="utf-8")
+                    for host in ("codex", "claude"):
+                        self.assertIn(f"{host} plugin marketplace add comfuture/agent-skills", text)
+                    self.assertIn(f"codex plugin add {name}@comfuture", text)
+                    self.assertIn(f"claude plugin install {name}@comfuture --scope user", text)
+        develoop = (PLUGIN / "README.md").read_text(encoding="utf-8")
+        self.assertIn("codex plugin add develoop@openai-curated-remote", develoop)
 
     def test_writing_skills_are_independently_installable(self) -> None:
         for name in SKILLS["writing"]:

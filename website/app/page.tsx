@@ -45,7 +45,7 @@ const installs = [
     host: "Claude Code",
     note: "Namespaced plugin skills",
     command: `claude plugin marketplace add comfuture/agent-skills
-claude plugin install develoop@develoop --scope user`,
+claude plugin install develoop@comfuture --scope user`,
   },
   {
     host: "Antigravity",

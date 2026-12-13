@@ -41,13 +41,17 @@ skill name is unchanged. Update any pinned paths to
 
 ## Install
 
+If you registered the old `develoop` marketplace, follow the
+[migration guide](https://github.com/comfuture/agent-skills/blob/main/MIGRATION.md)
+before installing from GitHub.
+
 ### Codex
 
-From the repository root, add the marketplace once and install Writing.
+Register the `comfuture` marketplace from GitHub once and install Writing.
 
 ```bash
-codex plugin marketplace add "$PWD"
-codex plugin add writing@develoop
+codex plugin marketplace add comfuture/agent-skills
+codex plugin add writing@comfuture
 ```
 
 Start a new task and use `$writing-strategy`, `$writing-editor`, or `$writing-review`.
@@ -56,11 +60,11 @@ Start a new task and use `$writing-strategy`, `$writing-editor`, or `$writing-re
 
 ```bash
 claude plugin marketplace add comfuture/agent-skills
-claude plugin install writing@develoop --scope user
+claude plugin install writing@comfuture --scope user
 ```
 
 If the marketplace is already registered, refresh it with
-`claude plugin marketplace update develoop`. Reload plugins and use
+`claude plugin marketplace update comfuture`. Reload plugins and use
 `/writing:writing-strategy`, `/writing:writing-editor`, or `/writing:writing-review`.
 
 ### Antigravity
