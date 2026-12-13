@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate both plugins and their independent OpenAI submission ZIPs."""
+"""Validate plugins and their independent OpenAI submission ZIPs."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = {
     "develoop": ("0.1.5", "MIT", "Developer Tools"),
     "writing": ("0.1.0", "MIT AND CC-BY-NC-SA-4.0", "Writing"),
+    "3d-printing": ("0.1.0", "MIT", "Developer Tools"),
 }
 OPENAI_INTERFACE_FIELDS = {
     "displayName",
@@ -108,7 +109,7 @@ def validate(name: str) -> None:
     require(release_notes.stat().st_size > 0, "release notes cannot be empty")
 
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
-    if name == "develoop":
+    if license_id == "MIT":
         license_text = license_text[license_text.index("MIT License\n"):]
     else:
         license_text = license_text.replace("plugins/writing/skills/", "skills/")
@@ -187,7 +188,12 @@ def validate(name: str) -> None:
                     (executable.external_attr >> 16) & 0o111 == 0o111,
                     "OpenAI bundle must preserve executable script permissions",
                 )
-            else:
+            elif name == "3d-printing":
+                for example in (plugin / "skills/design-for-fdm/references").glob("*.scad"):
+                    path = example.relative_to(plugin).as_posix()
+                    require(bundle.getinfo(path).internal_attr & 1 == 1,
+                            f"{path} must be marked as text")
+            elif name == "writing":
                 require(
                     "skills/writing-review/scripts/check_consistency.py" in names,
                     "Writing must include the consistency checker",

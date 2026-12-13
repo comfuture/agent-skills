@@ -7,6 +7,7 @@ agent skills. Each plugin installs independently.
 | --- | --- |
 | [Develoop](plugins/develoop/README.md) | Create GitHub issues, implement changes, review pull requests, and clean up workspaces. |
 | [Writing](plugins/writing/README.md) | Plan an outline, draft prose, and review or revise a piece for clarity and consistency. |
+| [3D Printing](plugins/3d-printing/README.md) | Model printable parts, test joint clearances, illustrate assembly, and inspect sliced layers. |
 
 ## Install
 
@@ -21,11 +22,11 @@ If you registered the old `develoop` marketplace, follow the
 
 Run the command for the plugin you want. Antigravity installs directly.
 
-| Host | Develoop | Writing |
-| --- | --- | --- |
-| Codex | `codex plugin add develoop@comfuture` | `codex plugin add writing@comfuture` |
-| Claude Code | `claude plugin install develoop@comfuture --scope user` | `claude plugin install writing@comfuture --scope user` |
-| Antigravity | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop` | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/writing` |
+| Plugin | Codex | Claude Code | Antigravity |
+| --- | --- | --- | --- |
+| Develoop | `codex plugin add develoop@comfuture` | `claude plugin install develoop@comfuture --scope user` | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop` |
+| Writing | `codex plugin add writing@comfuture` | `claude plugin install writing@comfuture --scope user` | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/writing` |
+| 3D Printing | `codex plugin add 3d-printing@comfuture` | `claude plugin install 3d-printing@comfuture --scope user` | `agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/3d-printing` |
 
 For individual skills, run `npx skills add comfuture/agent-skills` and
 select the skills and hosts you want.

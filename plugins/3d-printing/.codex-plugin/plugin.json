@@ -1,0 +1,44 @@
+{
+  "name": "3d-printing",
+  "version": "0.1.0",
+  "description": "Design parametric parts for filament 3D printing, check joint clearances and sliced toolpaths, and illustrate assembly.",
+  "author": {
+    "name": "Changkyun Kim",
+    "email": "comfuture@gmail.com"
+  },
+  "homepage": "https://github.com/comfuture/agent-skills/tree/main/plugins/3d-printing",
+  "repository": "https://github.com/comfuture/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "3d-printing",
+    "fdm",
+    "openscad",
+    "blender",
+    "bosl2",
+    "tolerances",
+    "slicing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "3D Printing",
+    "shortDescription": "Design parts for FDM printing",
+    "longDescription": "Turn a reference or sketch into adjustable parts. Compare fits with test coupons, review support and surface finish in a slicer, and see how the parts fit together in drawings and renders.",
+    "developerName": "Changkyun Kim",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/comfuture/agent-skills/tree/main/plugins/3d-printing",
+    "supportURL": "https://github.com/comfuture/agent-skills/issues",
+    "privacyPolicyURL": "https://github.com/comfuture/agent-skills/tree/main/plugins/3d-printing#privacy",
+    "termsOfServiceURL": "https://github.com/comfuture/agent-skills/tree/main/plugins/3d-printing#terms-and-licenses",
+    "defaultPrompt": [
+      "Design a printable case from this photo. Keep dimensions adjustable and show an exploded view.",
+      "Compare sliding lid clearances using a full-scale OpenSCAD coupon.",
+      "Review my sliced plates for unsupported spans, top surface speed and fuzzy skin on mating faces."
+    ],
+    "brandColor": "#182B3F",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

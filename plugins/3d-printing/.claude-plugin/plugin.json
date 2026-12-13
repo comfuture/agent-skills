@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "3d-printing",
+  "version": "0.1.0",
+  "description": "Design parametric parts for filament 3D printing, check joint clearances and sliced toolpaths, and illustrate assembly.",
+  "author": {
+    "name": "Changkyun Kim",
+    "email": "comfuture@gmail.com"
+  },
+  "homepage": "https://github.com/comfuture/agent-skills/tree/main/plugins/3d-printing",
+  "repository": "https://github.com/comfuture/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "3d-printing",
+    "fdm",
+    "openscad",
+    "blender",
+    "bosl2",
+    "tolerances",
+    "slicing"
+  ],
+  "displayName": "3D Printing",
+  "skills": "./skills/"
+}

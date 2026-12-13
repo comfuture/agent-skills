@@ -7,9 +7,9 @@ Run these commands from the repository root.
 - `plugins/<plugin>/skills/` is the single source for each skill. Each
   plugin ships its own manifests, logo, README, licenses, and submission files.
 - `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`
-  register both plugins under the `comfuture` marketplace ID. The OpenAI
+  register the plugins under the `comfuture` marketplace ID. The OpenAI
   directory uses its own marketplace and plugin IDs.
-- `scripts/validate_plugin_submission.py` validates both submission packages.
+- `scripts/validate_plugin_submission.py` validates all submission packages.
 - `scripts/build_openai_bundle.py` builds a separate deterministic ZIP for
   each plugin. The original `build_develoop_openai_bundle.py` command still
   builds Develoop.
@@ -42,14 +42,22 @@ PYTHONDONTWRITEBYTECODE=1 python3 plugins/develoop/skills/gh-autoreview-resolve/
 python3 scripts/validate_plugin_submission.py
 python3 scripts/build_openai_bundle.py --plugin develoop --output /tmp/develoop-openai.zip
 python3 scripts/build_openai_bundle.py --plugin writing --output /tmp/writing-openai.zip
+python3 scripts/build_openai_bundle.py --plugin 3d-printing --output /tmp/3d-printing-openai.zip
 npx skills add . --list
 gh skill publish --dry-run
 claude plugin validate plugins/develoop --strict
 claude plugin validate plugins/writing --strict
+claude plugin validate plugins/3d-printing --strict
 claude plugin validate . --strict
 agy plugin validate plugins/develoop --strict
 agy plugin validate plugins/writing --strict
+agy plugin validate plugins/3d-printing --strict
 ```
+
+The FDM mesh tests run when OpenSCAD with bundled MCAD is on PATH.
+For the BOSL2 tests, set `OPENSCADPATH` to the parent directory of the
+[tested BOSL2 checkout](plugins/3d-printing/skills/design-for-fdm/references/examples.md).
+The tests do not fetch external libraries.
 
 To test the GitHub installation in a temporary Codex home, use the following
 commands after the catalog changes reach the default branch. To check an
@@ -65,6 +73,7 @@ in the registration command while in the repository root.
   codex plugin marketplace add comfuture/agent-skills
   codex plugin add develoop@comfuture
   codex plugin add writing@comfuture
+  codex plugin add 3d-printing@comfuture
   codex plugin list --marketplace comfuture --json
 )
 ```
