@@ -101,14 +101,13 @@ def main() -> None:
     require(RELEASE_NOTES.is_file(), "release notes are required")
     require(RELEASE_NOTES.stat().st_size > 0, "release notes cannot be empty")
 
-    sync = subprocess.run(
-        [sys.executable, "scripts/sync_develoop_plugin.py", "--check"],
-        cwd=ROOT,
-        check=False,
-        capture_output=True,
-        text=True,
+    require(
+        (PLUGIN / "LICENSE").read_text(encoding="utf-8")
+        == (ROOT / "LICENSE").read_text(encoding="utf-8").replace(
+            "plugins/develoop/skills/", "skills/"
+        ),
+        "plugin license must match the repository license with plugin-relative paths",
     )
-    require(sync.returncode == 0, sync.stdout + sync.stderr)
 
     with tempfile.TemporaryDirectory() as temporary:
         archive = Path(temporary) / "develoop-openai.zip"

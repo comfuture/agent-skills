@@ -37,7 +37,7 @@ const installs = [
   {
     host: "OpenAI / Codex",
     note: "OpenAI Curated Directory",
-    command: "codex plugin add develoop@openai-curated",
+    command: "codex plugin add develoop@openai-curated-remote",
     description: "Or sign in, open the Develoop listing, and select Add.",
     href: "https://chatgpt.com/plugins/plugins_6a69ee33e3048191ab7da89ec70dbbe2",
   },

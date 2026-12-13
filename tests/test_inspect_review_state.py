@@ -12,7 +12,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills" / "gh-autoreview-resolve" / "scripts" / "inspect_review_state.py"
+SCRIPT = ROOT / "plugins/develoop/skills/gh-autoreview-resolve/scripts/inspect_review_state.py"
 SPEC = importlib.util.spec_from_file_location("inspect_review_state", SCRIPT)
 assert SPEC and SPEC.loader
 INSPECTOR = importlib.util.module_from_spec(SPEC)

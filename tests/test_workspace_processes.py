@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 
-INSPECT = (Path(__file__).resolve().parents[1] / "skills" / "workspace-cleanup"
+INSPECT = (Path(__file__).resolve().parents[1] / "plugins/develoop/skills/workspace-cleanup"
            / "scripts" / "inspect_processes.py")
 
 # A new instance initializes, publishes its tree and waits for input. Each

@@ -13,6 +13,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "develoop"
 MANIFEST = Path(".codex-plugin/plugin.json")
+EXPECTED_SKILLS = {
+    "cleanup-slops",
+    "gh-autoreview-resolve",
+    "gh-create-issue",
+    "gh-implement-issue",
+    "workspace-cleanup",
+    "writing-strategy",
+}
 INCLUDED_ROOT_FILES = {
     MANIFEST,
     Path("LICENSE"),
@@ -83,10 +91,14 @@ def validated_output_path(output: Path) -> Path:
 def included_files() -> list[Path]:
     paths = set(INCLUDED_ROOT_FILES)
     for directory in INCLUDED_DIRECTORIES:
-        for path in (PLUGIN / directory).rglob("*"):
+        root = PLUGIN / directory
+        if root.is_symlink():
+            raise SystemExit(f"Plugin directory must not be a symlink: {directory}")
+        for path in root.rglob("*"):
+            if path.is_symlink():
+                raise SystemExit(f"Plugin must not contain symlinks: {path.relative_to(PLUGIN)}")
             if (
                 path.is_file()
-                and not path.is_symlink()
                 and not IGNORED_NAMES.intersection(path.parts)
                 and path.suffix not in IGNORED_SUFFIXES
             ):
@@ -143,15 +155,19 @@ def validate_payload(paths: list[Path]) -> None:
         names = ", ".join(path.as_posix() for path in sorted(missing))
         raise SystemExit(f"OpenAI bundle is missing required files: {names}")
 
-    skill_manifests = [
-        path
-        for path in paths
-        if len(path.parts) == 3
-        and path.parts[0] == "skills"
-        and path.name == "SKILL.md"
-    ]
-    if not skill_manifests:
-        raise SystemExit("OpenAI bundle must include at least one skills/*/SKILL.md")
+    skills = {path.parts[1] for path in paths if path.parts[0] == "skills"}
+    if skills != EXPECTED_SKILLS:
+        raise SystemExit(
+            f"Unexpected skill inventory: missing {sorted(EXPECTED_SKILLS - skills)}, "
+            f"extra {sorted(skills - EXPECTED_SKILLS)}"
+        )
+    for name in sorted(skills):
+        skill = Path("skills") / name
+        for required_file in (skill / "SKILL.md", skill / "agents/openai.yaml"):
+            if required_file not in paths:
+                raise SystemExit(f"Missing plugin file: {required_file}")
+    if Path("skills/writing-strategy/LICENSE.md") not in paths:
+        raise SystemExit("Missing writing-strategy license")
 
     forbidden = {
         Path("plugin.json"),

@@ -56,7 +56,8 @@ Invoke installed skills by their frontmatter names, such as
 
 ### Standalone Agent Skills
 
-The repository root keeps the same six skills in the open Agent Skills layout:
+Standalone installers discover all six skills in this plugin's `skills/`
+directory at `plugins/develoop/skills/` in the repository.
 
 ```bash
 npx skills add comfuture/agent-skills --skill '*' --agent '*' -y

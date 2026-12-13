@@ -33,10 +33,10 @@ part of Develoop's product description, search keywords, or starter prompts.
 
 ### OpenAI / Codex
 
-Install Develoop from the command line:
+Sign in to Codex with ChatGPT, then install Develoop from the command line.
 
 ```bash
-codex plugin add develoop@openai-curated
+codex plugin add develoop@openai-curated-remote
 ```
 
 Or install it from the OpenAI Curated Directory:
@@ -88,8 +88,9 @@ Antigravity invokes installed skills by their frontmatter names, such as
 
 ## Install Standalone Skills
 
-The root `skills/` directory preserves the open Agent Skills structure for
-hosts that do not install plugins.
+Standalone installers discover the six skills in `plugins/develoop/skills/`.
+If you pinned a repository path such as `skills/gh-create-issue`, change it
+to `plugins/develoop/skills/gh-create-issue`. Skill names are unchanged.
 
 List the available skills:
 
@@ -109,7 +110,8 @@ Install one skill for a specific host:
 npx skills add comfuture/agent-skills --skill gh-create-issue -g -a claude-code -y
 ```
 
-GitHub CLI v2.90.0 or later can also install skills:
+Use GitHub CLI v2.92.0 or later to install each skill directly under the
+host's skills directory.
 
 ```bash
 gh skill install comfuture/agent-skills gh-create-issue --agent claude-code --scope user
@@ -117,8 +119,14 @@ gh skill install comfuture/agent-skills gh-implement-issue --agent codex --scope
 gh skill install comfuture/agent-skills gh-autoreview-resolve --agent universal --scope user
 ```
 
-For a user-level Codex mirror, the repository helper copies only the
-allowlisted skills from `managed-skills.txt`:
+If GitHub CLI prints `(could not read directory)` in the installation
+summary, check the installed names with `gh skill list --scope user`.
+The CLI may print a `develoop/` prefix in the summary even though it
+installed each skill directly under the host's skills directory.
+
+For a user-level Codex mirror, the helper installs the skills listed in
+`managed-skills.txt` by default. Pass `--no-agents` to keep your existing
+`$CODEX_HOME/AGENTS.md`.
 
 ```bash
 scripts/install.sh
@@ -144,54 +152,56 @@ guarantees or warranty. Pin a tag or commit when repeatability matters.
 
 ## Package Layout
 
-- `skills/`: canonical standalone Agent Skills.
-- `plugins/develoop/`: self-contained Codex, Claude Code, and Antigravity
-  plugin payload.
-- `.agents/plugins/marketplace.json`: Codex repository marketplace.
-- `.claude-plugin/marketplace.json`: Claude Code repository marketplace.
-- `scripts/sync_develoop_plugin.py`: exact standalone-to-plugin sync and parity
-  check.
-- `scripts/build_develoop_openai_bundle.py`: deterministic OpenAI submission
-  ZIP that excludes Claude Code and Antigravity compatibility manifests.
-- `website/`: public product, support, privacy, terms, and release pages.
+- `plugins/develoop/skills/` contains the single source for standalone
+  installs and all three plugin hosts.
+- `plugins/develoop/` packages the skills with the Codex, Claude Code, and
+  Antigravity manifests, assets, and licenses.
+- `.agents/plugins/marketplace.json` registers the plugin with Codex.
+- `.claude-plugin/marketplace.json` registers it with Claude Code.
+- `scripts/validate_plugin_submission.py` checks the submission metadata,
+  licensing, and generated ZIP.
+- `scripts/build_develoop_openai_bundle.py` builds a deterministic OpenAI
+  submission ZIP that excludes the Claude Code and Antigravity manifests.
+- `website/` contains the product, support, privacy, terms, and release pages.
 
-When a canonical standalone skill changes, refresh and verify the plugin copy:
-
-```bash
-python3 scripts/sync_develoop_plugin.py --write
-python3 scripts/sync_develoop_plugin.py --check
-```
-
-If you edit a managed skill under `~/.codex/skills`, export it back before
-refreshing the plugin:
+Edit skills directly in `plugins/develoop/skills/`. If you edited a local
+mirror under `~/.codex/skills`, check the export target first. Exporting
+replaces the selected skill directory, including removal of files absent
+from the local mirror.
 
 ```bash
-scripts/export-from-codex.sh gh-create-issue
-python3 scripts/sync_develoop_plugin.py --write
+scripts/export-from-codex.sh --no-agents --dry-run gh-create-issue
+scripts/export-from-codex.sh --no-agents gh-create-issue
 ```
 
 ## Validation
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
-PYTHONDONTWRITEBYTECODE=1 python3 skills/gh-autoreview-resolve/scripts/inspect_review_state.py --self-test
-python3 scripts/sync_develoop_plugin.py --check
+PYTHONDONTWRITEBYTECODE=1 python3 plugins/develoop/skills/gh-autoreview-resolve/scripts/inspect_review_state.py --self-test
+python3 scripts/validate_plugin_submission.py
 python3 scripts/build_develoop_openai_bundle.py \
   --output /tmp/develoop-openai.zip
 npx skills add . --list
 gh skill publish --dry-run
 claude plugin validate plugins/develoop --strict
 claude plugin validate . --strict
-agy plugin validate plugins/develoop
+agy plugin validate plugins/develoop --strict
 ```
 
-Codex plugin validation uses the validator bundled with `plugin-creator` and
-requires PyYAML:
+To test the checkout in Codex, run these commands from the repository root
+with a temporary Codex home. Check that Develoop is installed and enabled.
 
 ```bash
-uv run --with PyYAML python \
-  /path/to/plugin-creator/scripts/validate_plugin.py \
-  plugins/develoop
+(
+  set -e
+  CODEX_HOME="$(mktemp -d)"
+  export CODEX_HOME
+  trap 'rm -rf "$CODEX_HOME"' EXIT
+  codex plugin marketplace add "$PWD"
+  codex plugin add develoop@develoop
+  codex plugin list --marketplace develoop --json
+)
 ```
 
 ## License
@@ -200,4 +210,4 @@ Repository code, scripts, supporting metadata, and the development workflow
 skills are licensed under MIT unless otherwise stated. See `LICENSE`.
 
 The `writing-strategy` skill content is licensed separately under
-CC-BY-NC-SA-4.0. See `skills/writing-strategy/LICENSE.md`.
+CC-BY-NC-SA-4.0. See [its license](plugins/develoop/skills/writing-strategy/LICENSE.md).

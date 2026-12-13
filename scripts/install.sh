@@ -5,11 +5,11 @@ usage() {
   cat <<'USAGE'
 Usage: scripts/install.sh [--dry-run] [--no-agents] [skill ...]
 
-Copy managed skills from this repository into $CODEX_HOME/skills, defaulting to
-$HOME/.codex/skills. With no skill arguments, installs the skill names listed in
-managed-skills.txt and archives recognizable retired managed skills outside the
-discovery directory. If that file is missing, falls back to every immediate
-repository directory that contains SKILL.md.
+Copy skills from plugins/develoop/skills into $CODEX_HOME/skills, defaulting to
+$HOME/.codex/skills. With no skill arguments, install the names listed in
+managed-skills.txt and archive recognizable retired managed skills outside the
+discovery directory. If the list is missing, install every immediate subdirectory
+of plugins/develoop/skills that contains SKILL.md.
 
 Options:
   --dry-run     Print planned writes without changing files.
@@ -19,7 +19,7 @@ USAGE
 }
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-skills_root="$repo_root/skills"
+skills_root="$repo_root/plugins/develoop/skills"
 codex_home="${CODEX_HOME:-$HOME/.codex}"
 dry_run=0
 copy_agents=1

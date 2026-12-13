@@ -9,7 +9,8 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/workspace-cleanup/scripts/scratch_file.py"
+SCRIPT = (Path(__file__).resolve().parents[1]
+          / "plugins/develoop/skills/workspace-cleanup/scripts/scratch_file.py")
 
 
 class ScratchCloseoutTests(unittest.TestCase):
