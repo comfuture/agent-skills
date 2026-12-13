@@ -22,6 +22,7 @@ EXPECTED_SKILLS = {
         "workspace-cleanup",
     },
     "writing": {"writing-editor", "writing-review", "writing-strategy"},
+    "3d-printing": {"design-for-fdm"},
 }
 INCLUDED_ROOT_FILES = {
     MANIFEST,
@@ -46,6 +47,7 @@ TEXT_SUFFIXES = {
     ".json",
     ".md",
     ".py",
+    ".scad",
     ".txt",
     ".yaml",
     ".yml",
@@ -168,6 +170,15 @@ def validate_payload(plugin: Path, paths: list[Path]) -> None:
         for required_file in (skill / "SKILL.md", skill / "agents/openai.yaml"):
             if required_file not in paths:
                 raise SystemExit(f"Missing plugin file: {required_file}")
+    if plugin.name == "3d-printing":
+        refs = Path("skills/design-for-fdm/references")
+        for filename in (
+            "tools.md", "modeling.md", "fits.md", "examples.md", "slicing.md",
+            "hardware.md", "bosl2.md", "clearance.scad", "mcad-fasteners.scad",
+            "insert-boss.scad", "bosl2-box.scad", "bosl2-slide.scad", "bosl2-snap.scad",
+        ):
+            if refs / filename not in paths:
+                raise SystemExit(f"Missing 3D Printing file: {refs / filename}")
     if plugin.name == "writing":
         for relative in (
             "writing-strategy/LICENSE.md",

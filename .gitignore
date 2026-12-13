@@ -28,4 +28,6 @@ plugins/
 !plugins/develoop/**
 !plugins/writing/
 !plugins/writing/**
+!plugins/3d-printing/
+!plugins/3d-printing/**
 .tmp/

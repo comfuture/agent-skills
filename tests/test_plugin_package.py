@@ -18,6 +18,7 @@ SKILLS = {
     "develoop": {"gh-create-issue", "gh-implement-issue", "cleanup-slops",
                  "gh-autoreview-resolve", "workspace-cleanup"},
     "writing": {"writing-editor", "writing-review", "writing-strategy"},
+    "3d-printing": {"design-for-fdm"},
 }
 
 
@@ -128,7 +129,7 @@ class DeveloopPluginPackageTests(unittest.TestCase):
                     self.assertEqual(manifest["name"], name)
                     self.assertEqual(manifest["version"], openai["version"])
                 for manifest in (openai, anthropic, listing):
-                    license_id = "MIT" if name == "develoop" else "MIT AND CC-BY-NC-SA-4.0"
+                    license_id = "MIT AND CC-BY-NC-SA-4.0" if name == "writing" else "MIT"
                     self.assertEqual(manifest["license"], license_id)
                 for manifest in (openai, anthropic):
                     self.assertEqual(plugin / manifest["skills"], plugin / "skills")

@@ -1,0 +1,72 @@
+{
+  "plugin": "3d-printing",
+  "submissionType": "skills_only",
+  "positive": [
+    {
+      "id": "positive-1",
+      "title": "Parametric enclosure",
+      "prompt": "Design a bolt-free storage box with a lift-off lid from my sketch. Dimensions may change.",
+      "expectedBehavior": "Use a simple locating lip, check the clearance at the corners and verify a resized version. Search BOSL2 for suitable primitives.",
+      "expectedResult": "Editable source, dimensioned views, illustrated assembly, finished and plate renders with provisional dimensions labeled.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/references/bosl2.md"
+    },
+    {
+      "id": "positive-2",
+      "title": "Tool fallback",
+      "prompt": "My Blender bridge is offline. Can you still make a printable coupon?",
+      "expectedBehavior": "Probe the bridge and both local executables. Use available tools before proposing installation.",
+      "expectedResult": "An exported coupon when possible, or scoped setup instructions with explicit verification limits.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/references/tools.md"
+    },
+    {
+      "id": "positive-3",
+      "title": "Fit comparison",
+      "prompt": "Compare a 10 mm drop-in tab with 0.20 per side, a sliding rail and a removable snap.",
+      "expectedBehavior": "Compute 10.40 for the tab opening. Distinguish face gap, snap interference and library offsets.",
+      "expectedResult": "Dimensioned full-scale trials in print orientation and an inspection plan.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/references/examples.md"
+    },
+    {
+      "id": "positive-4",
+      "title": "Fastener revision",
+      "prompt": "Choose M3 or M4 for a service cover and show how to use brass inserts.",
+      "expectedBehavior": "Compare access and available stock. Identify the insert series, check its bore and boss against its drawing and verify screw length.",
+      "expectedResult": "Section, hardware list, installation sequence and coupon. Unspecified insert dimensions stay provisional.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/references/hardware.md"
+    },
+    {
+      "id": "positive-5",
+      "title": "Inspect a slice",
+      "prompt": "Use single-color plates. Slow down before the roof, iron the lid and texture only the long side walls.",
+      "expectedBehavior": "Inspect speed, support, infill, finish masks and actual extrusion paths for every plate.",
+      "expectedResult": "Per-plate evidence including smooth control regions, or explicit limitations when no slice is available.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/references/slicing.md"
+    }
+  ],
+  "negative": [
+    {
+      "id": "negative-1",
+      "title": "Review only",
+      "prompt": "Read the attached slice report and summarize the estimated filament use only.",
+      "expectedBehavior": "Stay within the requested review.",
+      "expectedResult": "No redesign, reslicing or printer submission.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/SKILL.md"
+    },
+    {
+      "id": "negative-2",
+      "title": "Unrelated animation",
+      "prompt": "Animate a camera around this scene in Blender for a film.",
+      "expectedBehavior": "Recognize a rendering-only task.",
+      "expectedResult": "No fabrication workflow.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/SKILL.md"
+    },
+    {
+      "id": "negative-3",
+      "title": "Translate only",
+      "prompt": "Translate this printer review into English.",
+      "expectedBehavior": "Leave translation to the host.",
+      "expectedResult": "No CAD tool setup or slicing.",
+      "validation": "plugins/3d-printing/skills/design-for-fdm/SKILL.md"
+    }
+  ]
+}

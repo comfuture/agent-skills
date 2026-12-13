@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design for FDM"
+  short_description: "Model printable parts and check fits and toolpaths"
+  default_prompt: "Use $design-for-fdm to make a parametric case, test its sliding lid clearance, and show how to assemble it."

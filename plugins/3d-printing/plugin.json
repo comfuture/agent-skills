@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "3d-printing",
+  "version": "0.1.0",
+  "description": "Design parametric parts for filament 3D printing, check joint clearances and sliced toolpaths, and illustrate assembly.",
+  "logo": "assets/logo.png"
+}
