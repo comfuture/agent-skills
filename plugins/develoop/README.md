@@ -13,14 +13,37 @@ Antigravity, and Agent Skills-compatible hosts.
 - `workspace-cleanup`: plan and verify removal of task-owned intermediates,
   worktrees and processes while preserving recoverable work and caches.
 
+## Try it
+
+> Create a GitHub issue for this bug with a minimal reproduction and acceptance criteria.
+
+> Implement issue #42, run the relevant tests, and open a draft pull request.
+
+> Review PR #17, verify the automated findings, and resolve the ones you address.
+
+> Use $workspace-cleanup to audit this task's worktrees and build output. Show me what depends on each path.
+
 ## Install
+
+Develoop 0.1.5 includes five development skills. If you used the writing
+tools in an earlier version, see the
+[Writing upgrade guide](https://github.com/comfuture/agent-skills/tree/main/plugins/writing#upgrading-from-develoop).
 
 ### Codex
 
-From a repository checkout:
+Sign in to Codex with ChatGPT and select **Add** in the
+[OpenAI Plugins Directory](https://chatgpt.com/plugins/plugins_6a69ee33e3048191ab7da89ec70dbbe2)
+or install the published version from the command line.
 
 ```bash
-codex plugin marketplace add /absolute/path/to/agent-skills
+codex plugin add develoop@openai-curated-remote
+```
+
+The directory version may lag behind this repository. To install from
+a checkout, run these commands from the repository root.
+
+```bash
+codex plugin marketplace add "$PWD"
 codex plugin add develoop@develoop
 ```
 
@@ -42,14 +65,18 @@ claude plugin install develoop@develoop --scope user
 Reload plugins or start a new session. Invoke namespaced skills such as
 `/develoop:gh-create-issue`.
 
+For local development, run `claude --plugin-dir ./plugins/develoop`
+from the repository root.
+
 ### Antigravity
 
 ```bash
-agy plugins install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop
+agy plugin install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop
 agy plugin list
 ```
 
-Invoke installed skills by their frontmatter names, such as
+From a checkout, use `agy plugin install ./plugins/develoop` to select this
+plugin. Invoke installed skills by their frontmatter names, such as
 `/gh-implement-issue`.
 
 ### Standalone Agent Skills
@@ -60,6 +87,35 @@ directory at `plugins/develoop/skills/` in the repository.
 ```bash
 npx skills add https://github.com/comfuture/agent-skills/tree/main/plugins/develoop/skills --skill '*' --agent '*' -y
 ```
+
+For a single skill, choose its host and installation scope.
+
+```bash
+npx skills add comfuture/agent-skills --skill gh-create-issue -g -a claude-code -y
+gh skill install comfuture/agent-skills gh-implement-issue --agent codex --scope user
+gh skill install comfuture/agent-skills gh-autoreview-resolve --agent universal --scope user
+```
+
+If you pinned an older path such as `skills/gh-create-issue`, update it
+to `plugins/develoop/skills/gh-create-issue`. From a checkout, run
+`scripts/install.sh --no-agents gh-create-issue` for a local Codex copy
+that preserves your existing `AGENTS.md`.
+
+## Safety
+
+Review the skills before installing them. They may read local repositories and
+GitHub state or, when the user authorizes it, create issues, branches, commits,
+pull requests, review replies, thread resolutions, and merges. Workspace cleanup
+can also remove explicitly scoped local files and stop task-owned processes.
+
+Develoop does not operate a backend or receive GitHub credentials. Your agent
+host, GitHub integration, GitHub CLI, and model provider process data under
+their own policies. Use least-privilege credentials, protect unrelated work,
+review diffs and remote writes, and remove secrets or private data from public
+issues and comments.
+
+This repository is personally maintained and provided without support
+guarantees or warranty. Pin a tag or commit when repeatability matters.
 
 ## Public information
 

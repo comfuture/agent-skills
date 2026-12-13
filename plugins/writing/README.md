@@ -31,6 +31,14 @@ register.
 
 > 이 보고서에서 AI 티와 번역투를 걷어 내고, 조사한 사실과 추정한 내용을 구분해 줘.
 
+## Upgrading from Develoop
+
+Starting with Develoop 0.1.5, install Writing separately to keep using
+`writing-strategy`. If your current Develoop version still includes the
+skill, update Develoop first to avoid duplicate entries. The standalone
+skill name is unchanged. Update any pinned paths to
+`plugins/writing/skills/writing-strategy`.
+
 ## Install
 
 ### Codex
@@ -71,6 +79,16 @@ From a checkout, install just this directory with
 npx skills add comfuture/agent-skills --skill writing-strategy
 npx skills add comfuture/agent-skills --skill writing-editor
 npx skills add comfuture/agent-skills --skill writing-review
+```
+
+To install one skill globally for a specific host, choose one of these
+examples. The local installer preserves the existing Codex `AGENTS.md`
+when run with `--no-agents`.
+
+```bash
+npx skills add comfuture/agent-skills --skill writing-strategy -g -a codex -y
+gh skill install comfuture/agent-skills writing-editor --agent claude-code --scope user
+scripts/install.sh --no-agents writing-review
 ```
 
 ## Consistency checks
