@@ -12,8 +12,6 @@ Antigravity, and Agent Skills-compatible hosts.
 - `gh-autoreview-resolve`: run a bounded automated-review and resolution loop.
 - `workspace-cleanup`: plan and verify removal of task-owned intermediates,
   worktrees and processes while preserving recoverable work and caches.
-- `writing-strategy`: separately licensed writing structure guidance included
-  for bundle compatibility, but not part of Develoop's product positioning.
 
 ## Install
 
@@ -47,7 +45,7 @@ Reload plugins or start a new session. Invoke namespaced skills such as
 ### Antigravity
 
 ```bash
-agy plugins install https://github.com/comfuture/agent-skills
+agy plugins install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop
 agy plugin list
 ```
 
@@ -56,11 +54,11 @@ Invoke installed skills by their frontmatter names, such as
 
 ### Standalone Agent Skills
 
-Standalone installers discover all six skills in this plugin's `skills/`
+Standalone installers discover all five skills in this plugin's `skills/`
 directory at `plugins/develoop/skills/` in the repository.
 
 ```bash
-npx skills add comfuture/agent-skills --skill '*' --agent '*' -y
+npx skills add https://github.com/comfuture/agent-skills/tree/main/plugins/develoop/skills --skill '*' --agent '*' -y
 ```
 
 ## Public information
@@ -73,4 +71,3 @@ npx skills add comfuture/agent-skills --skill '*' --agent '*' -y
 - Source: https://github.com/comfuture/agent-skills
 
 Repository code and the development workflow skills are licensed under MIT.
-`writing-strategy` is licensed separately under CC-BY-NC-SA-4.0.

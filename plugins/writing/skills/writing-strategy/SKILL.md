@@ -1,6 +1,6 @@
 ---
 name: writing-strategy
-description: Choose writing and narrative strategies from a curated bilingual strategy set, then produce a Markdown article outline or table of contents. Use when the user asks how to structure a draft, essay, article, post, proposal, column, case study, story, marketing copy, or other writing based on a topic, material, purpose, audience/readers, tone, or language. The skill selects a best-fit strategy, avoids overusing generic problem-solution frames, keeps Korean and English strategy names as canonical references, and displays strategy names in the user's output language unless bilingual names are explicitly requested.
+description: Choose a narrative strategy and build a reader-centered outline or table of contents from the user's material, purpose, and audience. Use for structure, sequencing, or reframing requests (글쓰기 전략, 글의 구성, 목차).
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -8,18 +8,53 @@ license: CC-BY-NC-SA-4.0
 
 ## Core Workflow
 
-Use this skill to recommend how to structure a piece of writing, not to draft the full article unless the user asks for the full draft.
+Use this skill for planning. For a plan and a draft, apply the chosen
+structure to the prose. Keep planning internal when only prose is requested.
+When available, use `writing-editor` for a new draft and `writing-review`
+for critique or revision of an existing piece.
 
-1. Infer the user's input language. Output strategy names, overview, rationale, and outline in that language. Use the exact Korean strategy name for Korean input and the exact English strategy name for English input. Keep both names in references for lookup stability, but do not show bilingual paired names unless the user explicitly asks.
-2. Extract the writing situation: topic, source material, purpose, intended reader, desired tone, length, and any constraints. If key details are missing, make light assumptions and proceed; ask only when the strategy choice would be genuinely risky.
+1. Use the requested output language, otherwise the user's language. Use the exact Korean strategy name for Korean output and the exact English strategy name for English output. Keep both names in references for lookup stability, but do not show bilingual paired names unless the user explicitly asks.
+2. Extract the writing situation: topic, source material, purpose, intended reader, desired tone, length, and any constraints. If key details are missing, make light assumptions about the format. Keep missing evidence explicit.
 3. Load [references/index.md](references/index.md) for selection cues. Shortlist 4-6 plausible strategies across different narrative modes.
 4. Apply the generic-frame guard before choosing: do not default to `Problem → Solution`, `Status → Problem → Solution`, `Problem → Analysis → Solution → Outcome`, `Introduction → Body → Conclusion`, `Goal → Obstacle → Solution`, or `Need → Solution → Satisfaction` unless the user's material clearly demands a direct fix, status report, diagnostic proposal, or standard essay.
 5. Choose one best strategy and 2-3 alternatives. Read only the detailed reference files for the chosen strategy and the alternatives.
-6. Produce a Markdown response with the recommended strategy, a short fit rationale, and a complete article outline or table of contents adapted to the user's topic. Then show the alternative strategies in the same output language and invite the user to choose one if they want the outline reframed.
+6. Check the reader’s progression below. Produce a Markdown response with the recommended strategy, a short fit rationale, and a complete article outline or table of contents adapted to the user's topic. Then show the alternative strategies in the same output language.
+
+## Check the reader’s progression
+
+Start from a specific reader. What can they reasonably recognize already?
+What should they be able to explain, decide, or feel by the end? Treat this
+as an editorial hypothesis. Keep the author’s intended emphasis and pace.
+
+- Sort the material by role. Separate the author's actions and observations,
+  explicit limits on what they did or tested, facts attributed to others,
+  shared knowledge, and interpretations. A measured change and a hoped-for
+  benefit need different wording, even in a heading.
+- For each major section, trace the reader's starting point, a familiar
+  example or question, the evidence visible in the piece, the main change
+  in understanding, and the next question. Use this internally. Let the
+  outline take the shape of the requested genre.
+- Read the outline without the notes. What can the reader now conclude,
+  and from which detail? If a section assumes a missing premise, move the
+  premise earlier, add one example, split an overloaded section, or narrow
+  the claim. Identify evidence still needed instead of inventing it.
+- Give the reader a chance to use a concept before introducing the next one.
+  Respect a deliberate reveal. Do not create suspense by withholding a
+  necessary definition or restate an inference the reader has already earned.
+
+For example, a proposal to extend library hours might open with the last
+evening bus and the current closing time. Show the actual timetable before
+discussing who could benefit. A later bus establishes that travel is possible.
+Estimating demand needs separate evidence. A pilot can answer that question.
+
+Use headings that name the subject or decision. Drop filler introductions,
+unsupported superlatives, forced triples, and automatic “challenges and outlook”
+sections. End on a consequence, question, or image the material supports.
+Follow a supplied voice sample when phrasing headings and notes.
 
 ## Output Shape
 
-For Korean input, use this order:
+For Korean output, use this order:
 
 ```markdown
 ## 추천 글쓰기 전략
@@ -36,7 +71,7 @@ For Korean input, use this order:
 - **정확한 한국어 전략명**: ...
 ```
 
-For English input, use this order:
+For English output, use this order:
 
 ```markdown
 ## Recommended Writing Strategy

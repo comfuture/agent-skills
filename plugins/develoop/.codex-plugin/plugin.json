@@ -1,6 +1,6 @@
 {
   "name": "develoop",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Create GitHub issues, ship validated pull requests, simplify implicit state machines, resolve review feedback, and clean up task-owned workspaces.",
   "author": {
     "name": "Changkyun Kim",
@@ -9,7 +9,7 @@
   },
   "homepage": "https://develoop.comfuture.chatgpt.site",
   "repository": "https://github.com/comfuture/agent-skills",
-  "license": "MIT AND CC-BY-NC-SA-4.0",
+  "license": "MIT",
   "keywords": [
     "github",
     "issues",

@@ -35,8 +35,10 @@ test("renders Develoop and the four installation paths", async () => {
   assert.match(html, /codex plugin add develoop@openai-curated-remote/);
   assert.doesNotMatch(html, /codex plugin marketplace add/);
   assert.match(html, /claude plugin install develoop@develoop/);
-  assert.match(html, /agy plugins install https:\/\/github\.com\/comfuture\/agent-skills/);
-  assert.match(html, /npx skills add comfuture\/agent-skills/);
+  const source = "https://github.com/comfuture/agent-skills/tree/main/plugins/develoop";
+  assert.ok(html.includes(`agy plugins install ${source}`));
+  assert.ok(html.includes(`npx skills add ${source}/skills`));
+  assert.doesNotMatch(html, /writing-strategy/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/);
 });
 

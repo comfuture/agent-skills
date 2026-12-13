@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Editor"
+  short_description: "Draft prose from notes in the author’s voice"
+  default_prompt: "Use $writing-editor to turn my notes into a draft for my readers. Preserve my voice and the limits of the evidence."

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "writing",
+  "version": "0.1.0",
+  "description": "Plan a structure, draft from notes, and review or revise prose for evidence, logic, consistency, and voice.",
+  "author": {
+    "name": "Changkyun Kim",
+    "email": "comfuture@gmail.com"
+  },
+  "homepage": "https://github.com/comfuture/agent-skills/tree/main/plugins/writing",
+  "repository": "https://github.com/comfuture/agent-skills",
+  "license": "MIT AND CC-BY-NC-SA-4.0",
+  "keywords": [
+    "writing",
+    "outlines",
+    "drafting",
+    "editing",
+    "proofreading",
+    "evidence",
+    "author voice",
+    "AI slop"
+  ],
+  "displayName": "Writing",
+  "skills": "./skills/"
+}

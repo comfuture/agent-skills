@@ -43,10 +43,10 @@ claude plugin marketplace add comfuture/agent-skills
 claude plugin install develoop@develoop --scope user
 
 # Antigravity
-agy plugins install https://github.com/comfuture/agent-skills
+agy plugins install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop
 
 # Standalone Agent Skills
-npx skills add comfuture/agent-skills --skill '*' --agent '*' -y`}</code>
+npx skills add https://github.com/comfuture/agent-skills/tree/main/plugins/develoop/skills --skill '*' --agent '*' -y`}</code>
       </pre>
       <p>
         Start a new task or reload plugins after installation so the host can

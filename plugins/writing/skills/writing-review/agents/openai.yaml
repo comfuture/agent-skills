@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Review"
+  short_description: "Review and revise prose for logic, evidence, and voice"
+  default_prompt: "Use $writing-review to show where readers may lose the thread, what evidence is missing, and how to fix it. Leave my draft unchanged."

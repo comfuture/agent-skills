@@ -50,13 +50,13 @@ claude plugin install develoop@develoop --scope user`,
   {
     host: "Antigravity",
     note: "Public repository install",
-    command: `agy plugins install https://github.com/comfuture/agent-skills
+    command: `agy plugins install https://github.com/comfuture/agent-skills/tree/main/plugins/develoop
 agy plugin list`,
   },
   {
     host: "Standalone",
     note: "Open Agent Skills format",
-    command: `npx skills add comfuture/agent-skills --skill '*' --agent '*' -y`,
+    command: `npx skills add https://github.com/comfuture/agent-skills/tree/main/plugins/develoop/skills --skill '*' --agent '*' -y`,
   },
 ];
 
@@ -179,11 +179,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="bundle-note">
-            The repository also carries the separately licensed{" "}
-            <code>writing-strategy</code> skill. It remains available in the
-            bundle without changing Develoop&apos;s GitHub workflow focus.
-          </p>
         </section>
       </main>
       <SiteFooter />

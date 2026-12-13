@@ -10,6 +10,17 @@ export default function ReleasesPage() {
       title="Release Notes"
       subtitle="Public Develoop release history"
     >
+      <p className="release-tag">Plugin split</p>
+      <h2>Develoop 0.1.5</h2>
+      <p>
+        All five development workflows keep their existing names. To continue
+        using <code>writing-strategy</code> after upgrading, install the{" "}
+        <a href="https://github.com/comfuture/agent-skills/tree/main/plugins/writing">
+          Writing plugin
+        </a>{" "}
+        separately. In Claude Code, use <code>/writing:writing-strategy</code>.
+      </p>
+      <hr />
       <p className="release-tag">Workspace cleanup</p>
       <h2>Develoop 0.1.4</h2>
       <p>

@@ -1,0 +1,72 @@
+{
+  "plugin": "writing",
+  "submissionType": "skills_only",
+  "positive": [
+    {
+      "id": "positive-1",
+      "title": "Outline an essay",
+      "prompt": "Turn these notes about my first year teaching into a reflective essay outline.",
+      "expectedBehavior": "Recommend a narrative strategy grounded in the material and explain why it fits.",
+      "expectedResult": "A Markdown outline and two or three alternative approaches.",
+      "validation": "plugins/writing/skills/writing-strategy/SKILL.md"
+    },
+    {
+      "id": "positive-2",
+      "title": "Review a notice without revising it",
+      "prompt": "검토만 해 주세요. 안내문은 ‘신청은 금요일 18시에 마감합니다. 시범 지점 한 곳에서 절차가 네 단계에서 두 단계로 줄어 전체 회원의 만족도가 올랐습니다.’ FAQ는 ‘같은 신청은 금요일 17시에 마감합니다.’",
+      "expectedBehavior": "Compare the two deadlines. Explain what a change in step count can support and what evidence of satisfaction and wider applicability is missing.",
+      "expectedResult": "A Korean review with both locations, reader impact, and repair options. No invented deadline, satisfaction data, or rewrite.",
+      "validation": "plugins/writing/skills/writing-review/SKILL.md"
+    },
+    {
+      "id": "positive-3",
+      "title": "Edit a Korean report",
+      "prompt": "AI 티를 지워 줘. 원문은 “혁신적인 개편으로 만족도까지 높아졌습니다.” 확인한 사실은 신청 절차가 4단계에서 2단계로 줄었다는 것뿐입니다.",
+      "expectedBehavior": "Keep the measured change and avoid treating satisfaction or the lack of a survey as established.",
+      "expectedResult": "A natural Korean revision with the two step counts, without an unsolicited outline.",
+      "validation": "plugins/writing/skills/writing-review/references/korean-prose.md"
+    },
+    {
+      "id": "positive-4",
+      "title": "Draft a notice with an exception",
+      "prompt": "Write a two-sentence notice from these notes. An exciting new chapter! On May 9 the main desk closes at noon for repairs. The returns slot stays open all day.",
+      "expectedBehavior": "State the practical effect first and preserve the exception. Omit stock framing.",
+      "expectedResult": "A concise notice with the date, time, reason, and available alternative.",
+      "validation": "plugins/writing/skills/writing-editor/references/prose-guidelines.md"
+    },
+    {
+      "id": "positive-5",
+      "title": "Keep the writer’s cadence",
+      "prompt": "Lightly revise this memoir line. “I waited. I waited until the shop closed. This life-changing journey was truly transformative.”",
+      "expectedBehavior": "Preserve deliberate repetition, remove generic praise, and invent no personal details.",
+      "expectedResult": "The concrete memory remains in the same voice without a forced moral.",
+      "validation": "plugins/writing/skills/writing-review/references/humanize-ai-writing.md"
+    }
+  ],
+  "negative": [
+    {
+      "id": "negative-1",
+      "title": "Proofread only",
+      "prompt": "Fix spelling mistakes in this paragraph without reorganizing it.",
+      "expectedBehavior": "Respect the proofreading scope.",
+      "expectedResult": "Only spelling changes. No broader review or restructuring.",
+      "validation": "plugins/writing/skills/writing-review/SKILL.md"
+    },
+    {
+      "id": "negative-2",
+      "title": "Translate only",
+      "prompt": "Translate this paragraph into Korean.",
+      "expectedBehavior": "Preserve the supplied structure.",
+      "expectedResult": "A translation without outlining guidance.",
+      "validation": "plugins/writing/skills/writing-review/SKILL.md"
+    },
+    {
+      "id": "negative-3",
+      "title": "Calculate a total",
+      "prompt": "Add these five expense amounts.",
+      "expectedBehavior": "Leave arithmetic to the host.",
+      "expectedResult": "No writing strategy is selected.",
+      "validation": "plugins/writing/skills/writing-strategy/SKILL.md"
+    }
+  ]
+}

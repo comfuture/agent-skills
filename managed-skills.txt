@@ -3,4 +3,6 @@ gh-autoreview-resolve
 gh-create-issue
 gh-implement-issue
 workspace-cleanup
+writing-editor
+writing-review
 writing-strategy
