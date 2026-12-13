@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -41,6 +42,34 @@ description: Create high-quality GitHub issues or issue drafts from repository e
         for name in ("checklist.md", "issue-structure.md", "research-and-evidence.md"):
             (references / name).write_text(f"# {name}\n", encoding="utf-8")
         return retired
+
+    def test_install_and_export_round_trip_uses_plugin_skills(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary) / "repo"
+            codex_home = Path(temporary) / "codex"
+            scripts = repo / "scripts"
+            scripts.mkdir(parents=True)
+            for name in ("install.sh", "export-from-codex.sh"):
+                shutil.copy2(ROOT / "scripts" / name, scripts)
+            source = repo / "plugins/develoop/skills/example/SKILL.md"
+            source.parent.mkdir(parents=True)
+            source.write_text("original\n", encoding="utf-8")
+
+            def run_script(name: str) -> None:
+                subprocess.run(
+                    [str(scripts / name), "--no-agents"],
+                    cwd=repo,
+                    env={**os.environ, "CODEX_HOME": str(codex_home), "HOME": temporary},
+                    check=True,
+                )
+
+            run_script("install.sh")
+            installed = codex_home / "skills/example/SKILL.md"
+            self.assertEqual(installed.read_text(encoding="utf-8"), "original\n")
+            installed.write_text("edited locally\n", encoding="utf-8")
+            run_script("export-from-codex.sh")
+            self.assertEqual(source.read_text(encoding="utf-8"), "edited locally\n")
+            self.assertFalse((repo / "skills").exists())
 
     def test_managed_install_archives_recognizable_issue_creator(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

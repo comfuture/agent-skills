@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = (Path(__file__).resolve().parents[1] / "skills/workspace-cleanup/scripts"
+SCRIPT = (Path(__file__).resolve().parents[1] / "plugins/develoop/skills/workspace-cleanup/scripts"
           / "compare_cargo_roots.py")
 
 

@@ -5,10 +5,10 @@ usage() {
   cat <<'USAGE'
 Usage: scripts/export-from-codex.sh [--dry-run] [--no-agents] [skill ...]
 
-Copy selected local skills from $CODEX_HOME/skills back into this repository,
-defaulting to $HOME/.codex/skills. With no skill arguments, exports the skill
-names listed in managed-skills.txt. If that file is missing, falls back to every
-immediate repository directory that already contains SKILL.md.
+Copy selected skills from $CODEX_HOME/skills (default $HOME/.codex/skills) into
+plugins/develoop/skills. With no skill arguments, export the names listed in
+managed-skills.txt. If the list is missing, export each skill that already has
+a plugins/develoop/skills/<name>/SKILL.md file.
 
 Options:
   --dry-run     Print planned writes without changing files.
@@ -18,7 +18,7 @@ USAGE
 }
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-skills_root="$repo_root/skills"
+skills_root="$repo_root/plugins/develoop/skills"
 codex_home="${CODEX_HOME:-$HOME/.codex}"
 dry_run=0
 copy_agents=1

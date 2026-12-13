@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INSPECT = ROOT / "skills/workspace-cleanup/scripts/inspect_worktrees.py"
+INSPECT = ROOT / "plugins/develoop/skills/workspace-cleanup/scripts/inspect_worktrees.py"
 
 
 def sha256(path):
